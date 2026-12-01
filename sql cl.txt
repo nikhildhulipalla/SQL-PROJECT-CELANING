@@ -1,0 +1,86 @@
+CREATE TABLE customer_sales (
+    customer_id INT,
+    customer_name VARCHAR(100),
+    email VARCHAR(100),
+    phone VARCHAR(15),
+    city VARCHAR(50),
+    purchase_date DATE,
+    product VARCHAR(100),
+    quantity INT,
+    price DECIMAL(10,2)
+);
+
+INSERT INTO customer_sales
+(customer_id, customer_name, email, phone, city, purchase_date, product, quantity, price)
+VALUES
+(101, 'Rahul Kumar', 'rahul@gmail.com', '9876543210', 'Vijayawada', '2026-11-20', 'Laptop', 2, 55000),
+(102, 'Priya Sharma', 'priya@gmail.com', '9123456780', 'Hyderabad', '2026-11-21', 'Smartphone', 1, 30000),
+(103, 'Arjun Reddy', 'arjun@gmail.com', '9988776655', 'Chennai', '2026-11-22', 'Headphones', 3, 2500),
+(104, 'Sneha Rao', 'sneha@gmail.com', '9876501234', 'Bangalore', '2026-11-23', 'Tablet', 1, 22000),
+(105, 'Kiran Kumar', 'kiran@gmail.com', '9012345678', 'Vijayawada', '2026-11-24', 'Keyboard', 2, 1500);
+
+SELECT *
+FROM customer_sales;
+
+Output:
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+| customer_id | customer_name | email             | phone      | city       | purchase_date | product    | quantity | price |
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+| 101         | Rahul Kumar   | rahul@gmail.com   | 9876543210 | Vijayawada | 2026-11-20    | Laptop     | 2        | 55000 |
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+| 102         | Priya Sharma  | priya@gmail.com   | 9123456780 | Hyderabad  | 2026-11-21    | Smartphone | 1        | 30000 |
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+| 103         | Arjun Reddy   | arjun@gmail.com   | 9988776655 | Chennai    | 2026-11-22    | Headphones | 3        | 2500  |
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+| 104         | Sneha Rao     | sneha@gmail.com   | 9876501234 | Bangalore  | 2026-11-23    | Tablet     | 1        | 22000 |
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+| 105         | Kiran Kumar   | kiran@gmail.com   | 9012345678 | Vijayawada | 2026-11-24    | Keyboard   | 2        | 1500  |
++-------------+---------------+-------------------+------------+------------+---------------+------------+----------+-------+
+
+
+SELECT customer_id, COUNT(*) AS count_records
+FROM customer_sales
+GROUP BY customer_id
+HAVING COUNT(*) > 1;
+
+SELECT *
+FROM customer_sales
+WHERE customer_id IS NULL
+   OR customer_name IS NULL
+   OR email IS NULL
+   OR phone IS NULL
+   OR city IS NULL
+   OR purchase_date IS NULL
+   OR product IS NULL
+   OR quantity IS NULL
+   OR price IS NULL;
+
+SELECT *
+FROM customer_sales
+WHERE quantity <= 0;
+
+SELECT *
+FROM customer_sales
+WHERE price <= 0;
+
+SELECT DISTINCT city
+FROM customer_sales;
+
+SELECT *
+FROM customer_sales
+WHERE email NOT LIKE '%@%.%';
+
+SELECT *
+FROM customer_sales
+WHERE LENGTH(phone) <> 10;
+
+SELECT *
+FROM customer_sales
+WHERE customer_name <> TRIM(customer_name)
+   OR city <> TRIM(city)
+   OR product <> TRIM(product);
+
+
+
+
+
